@@ -306,6 +306,80 @@
       cursor: pointer;
     }
 
+    .quest-header-left { display: flex; gap: 8px; align-items: center; }
+    .plan-btn {
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .plan-btn:active { transform: scale(0.96); }
+
+    /* Antrenman sırası listesi */
+    .plan-sub { display: block; font-size: 0.74rem; font-weight: 600; color: var(--text-sub); margin-top: 2px; }
+    .plan-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .plan-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      color: inherit;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 8px 10px 8px 8px;
+      cursor: pointer;
+    }
+    .plan-item:active { transform: scale(0.99); }
+    .plan-item.current { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.07); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25) inset; }
+    .plan-item.done { opacity: 0.6; }
+    .plan-no {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
+    }
+    .plan-item.current .plan-no { background: var(--primary); color: #042f22; }
+    .plan-item.done .plan-no { background: rgba(16, 185, 129, 0.2); color: var(--primary); }
+    .plan-thumb {
+      flex: 0 0 56px;
+      height: 48px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      overflow: hidden;
+    }
+    .plan-thumb svg { width: 100%; height: 100%; display: block; }
+    .plan-info { flex: 1; min-width: 0; }
+    .plan-info b { display: block; font-size: 0.86rem; font-weight: 800; line-height: 1.25; }
+    .plan-info small { display: block; font-size: 0.7rem; font-weight: 600; color: var(--text-sub); margin-top: 2px; }
+    .plan-sets { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .plan-set {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+    }
+    .plan-set.done { background: rgba(16, 185, 129, 0.16); color: var(--primary); }
+    .plan-set.now { background: var(--primary); color: #042f22; }
+    .plan-set.skip { background: rgba(239, 68, 68, 0.1); color: #f87171; text-decoration: line-through; }
+    .plan-now-tag { font-size: 0.6rem; font-weight: 900; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; margin-left: 4px; }
+    .plan-hint { font-size: 0.72rem; color: var(--text-sub); text-align: center; margin-top: 12px; }
+
     .step-progress-text {
       font-size: 0.85rem;
       font-weight: 700;
@@ -1673,7 +1747,10 @@
     <!-- 2. VIEW: ACTIVE WORKOUT STEP -->
     <main id="viewActiveWorkout" class="view">
       <div class="quest-header">
-        <button class="quit-btn" data-quit>✕ Vazgeç</button>
+        <div class="quest-header-left">
+          <button class="quit-btn" data-quit>✕ Vazgeç</button>
+          <button type="button" class="plan-btn" data-plan aria-label="Egzersiz sırasını göster">📋 Sıra</button>
+        </div>
         <div class="step-progress-text"><span class="lbl">Toplam Set</span><strong id="questStepStatus">1 / 17</strong></div>
       </div>
       <div class="quest-progress-bar">
@@ -1770,7 +1847,10 @@
     <!-- 3. VIEW: REST SCREEN -->
     <main id="viewRest" class="view">
       <div class="quest-header">
-        <button class="quit-btn" data-quit>✕ Vazgeç</button>
+        <div class="quest-header-left">
+          <button class="quit-btn" data-quit>✕ Vazgeç</button>
+          <button type="button" class="plan-btn" data-plan aria-label="Egzersiz sırasını göster">📋 Sıra</button>
+        </div>
         <div class="step-progress-text"><span class="lbl">Tamamlanan</span><strong id="restSetStatus">1 / 17</strong></div>
       </div>
       <div class="quest-progress-bar">
@@ -1987,6 +2067,21 @@
     </div>
   </div>
 
+  <!-- ANTRENMAN SIRASI -->
+  <div class="sheet-backdrop" id="planSheet" role="dialog" aria-modal="true" aria-labelledby="planTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div>
+          <h2 id="planTitle">Antrenman Sırası</h2>
+          <span class="plan-sub" id="planSub"></span>
+        </div>
+        <button class="icon-btn" id="closePlanBtn" aria-label="Kapat">✕</button>
+      </div>
+      <ol class="plan-list" id="planList"></ol>
+      <p class="plan-hint">Bir harekete dokunursan o harekete geçersin; yaptığın setler kayıtlı kalır.</p>
+    </div>
+  </div>
+
   <!-- SETTINGS SHEET -->
   <div class="sheet-backdrop" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="sheet">
@@ -2067,11 +2162,11 @@
   </div>
 
   <!-- ?v=: sürüm numarası. Yeni sayfa önbellekteki eski scriptle karışmasın diye her güncellemede sw.js ile birlikte artır -->
-  <script src="figures.js?v=20"></script>
-  <script src="tracker.js?v=20"></script>
-  <script src="cloud.js?v=20"></script>
-  <script src="charts.js?v=20"></script>
-  <script src="avatar.js?v=20"></script>
+  <script src="figures.js?v=21"></script>
+  <script src="tracker.js?v=21"></script>
+  <script src="cloud.js?v=21"></script>
+  <script src="charts.js?v=21"></script>
+  <script src="avatar.js?v=21"></script>
   <script>
     /* ================= PREVENT ACCIDENTAL ZOOM ================= */
     // iOS Safari jest yakınlaştırmalarını ve çift dokunma zoom'unu iptal eder
@@ -3423,6 +3518,111 @@
       clearSession();
       showView('menu');
     });
+
+    /* ================= ANTRENMAN SIRASI (📋 Sıra) ================= */
+    // Günün tüm hareketleri sırayla: set durumu (✓ yapıldı / ▶ şu an / atlandı) ve dokununca o harekete geçiş
+    const planSheet = document.getElementById('planSheet');
+    const planList = document.getElementById('planList');
+
+    function planMeta(ex) {
+      const count = ex.sides ? 'Sağ + Sol' : ex.setWord ? `${ex.sets} ${ex.setWord.toLowerCase()}` : `${ex.sets} set`;
+      const rest = ex.rest > 0 ? `${fmtDur(ex.rest)} dinlenme` : 'dinlenmesiz';
+      return `${count} · ${ex.target} · ${rest}`;
+    }
+
+    function renderPlan() {
+      if (!session || !activeDay) return;
+      // Dinlenmedeyken "şu an" sıradaki settir
+      const cur = Math.min(workoutTasks.length - 1, session.rest ? session.index + 1 : session.index);
+      const doneCount = Object.keys(session.logs).length;
+      document.getElementById('planSub').textContent = `${activeDay.name} · ${doneCount}/${workoutTasks.length} set yapıldı`;
+      planList.innerHTML = '';
+      activeDay.exercises.forEach((ex, exIndex) => {
+        const sets = workoutTasks.map((t, i) => ({ t, i })).filter((x) => x.t.exIndex === exIndex);
+        const isCurrent = sets.some((x) => x.i === cur);
+        const allDone = sets.every((x) => session.logs[x.i]);
+
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'plan-item' + (isCurrent ? ' current' : allDone ? ' done' : '');
+
+        const no = document.createElement('span');
+        no.className = 'plan-no';
+        no.textContent = allDone && !isCurrent ? '✓' : String(exIndex + 1);
+
+        const thumb = document.createElement('span');
+        thumb.className = 'plan-thumb';
+        thumb.appendChild(ExerciseFigures.create(ex.fig, { t: 1 }).svg);
+
+        const info = document.createElement('span');
+        info.className = 'plan-info';
+        const name = document.createElement('b');
+        name.textContent = ex.name;
+        if (isCurrent) {
+          const tag = document.createElement('span');
+          tag.className = 'plan-now-tag';
+          tag.textContent = '· şu an';
+          name.appendChild(tag);
+        }
+        const meta = document.createElement('small');
+        meta.textContent = planMeta(ex);
+        const chips = document.createElement('span');
+        chips.className = 'plan-sets';
+        sets.forEach(({ t, i }) => {
+          const chip = document.createElement('span');
+          const log = session.logs[i];
+          const side = ex.sides ? `${t.setTag} ` : '';
+          if (log) {
+            chip.className = 'plan-set done';
+            chip.textContent = `${side}✓ ${log.reps}${t.unit === 'sec' ? ' sn' : ''}`;
+          } else if (i === cur) {
+            chip.className = 'plan-set now';
+            chip.textContent = `▶ ${t.setTag}`;
+          } else if (i < cur) {
+            chip.className = 'plan-set skip';
+            chip.textContent = t.setTag;
+            chip.title = 'Atlandı';
+          } else {
+            chip.className = 'plan-set';
+            chip.textContent = t.setTag;
+          }
+          chips.appendChild(chip);
+        });
+        info.append(name, meta, chips);
+        btn.append(no, thumb, info);
+        btn.setAttribute('aria-label', `${exIndex + 1}. ${ex.name}: ${planMeta(ex)}${allDone ? ', tamamlandı' : ''}${isCurrent ? ', şu an' : ''}`);
+        btn.addEventListener('click', () => jumpToExercise(exIndex));
+        li.appendChild(btn);
+        planList.appendChild(li);
+      });
+    }
+
+    // Hareketin ilk yapılmamış setine geç (hepsi yapıldıysa ilk setine); dinlenme/sayaç durur
+    function jumpToExercise(exIndex) {
+      if (!session) return;
+      const idx = workoutTasks.map((t, i) => ({ t, i })).filter((x) => x.t.exIndex === exIndex);
+      if (!idx.length) return;
+      const target = (idx.find((x) => !session.logs[x.i]) || idx[0]).i;
+      closeModal(planSheet);
+      if (!session.rest && target === session.index) return;
+      clearHold();
+      if (session.rest) stopRest();
+      session.index = target;
+      saveSession();
+      showView('workout');
+      renderTask();
+    }
+
+    document.querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', () => {
+      if (!session) return;
+      renderPlan();
+      openModal(planSheet, document.getElementById('closePlanBtn'));
+      const cur = planList.querySelector('.plan-item.current');
+      if (cur) setTimeout(() => cur.scrollIntoView({ block: 'center' }), 60);
+    }));
+    document.getElementById('closePlanBtn').addEventListener('click', () => closeModal(planSheet));
+    planSheet.addEventListener('click', (e) => { if (e.target === planSheet) closeModal(planSheet); });
 
     /* ================= REST TIMER ENGINE ================= */
     // Süre, bitiş zaman damgasından (endAt) hesaplanır: uygulama arka plana atılsa,
