@@ -2162,11 +2162,11 @@
   </div>
 
   <!-- ?v=: sürüm numarası. Yeni sayfa önbellekteki eski scriptle karışmasın diye her güncellemede sw.js ile birlikte artır -->
-  <script src="figures.js?v=21"></script>
-  <script src="tracker.js?v=21"></script>
-  <script src="cloud.js?v=21"></script>
-  <script src="charts.js?v=21"></script>
-  <script src="avatar.js?v=21"></script>
+  <script src="figures.js?v=22"></script>
+  <script src="tracker.js?v=22"></script>
+  <script src="cloud.js?v=22"></script>
+  <script src="charts.js?v=22"></script>
+  <script src="avatar.js?v=22"></script>
   <script>
     /* ================= PREVENT ACCIDENTAL ZOOM ================= */
     // iOS Safari jest yakınlaştırmalarını ve çift dokunma zoom'unu iptal eder
@@ -2174,7 +2174,8 @@
     document.addEventListener('dblclick', (e) => e.preventDefault());
 
     /* ================= PROGRAM DATA ================= */
-    // Not: Gün id'leri (0, 1, 3, 4) kayıtlı rekorların anahtarıdır; değiştirme.
+    // Not: Gün id'leri (0, 1, 3, 4, 5) ve hareketlerin fig adları kayıtlı rekorların anahtarıdır (D0_curl_S1); değiştirme.
+    // Hareketlerin sırası serbestçe değiştirilebilir.
     const WORKOUT_PROGRAM = [
       {
         id: 0,
@@ -2185,10 +2186,10 @@
           { name: "Barfiks (Geniş/Normal Tutuş)", fig: "pullup", category: "Dikey Çekiş", sets: 3, target: "RIR 1–2", tempo: "Kontrollü İniş", rest: 120, defReps: 8 },
           { name: "Dips (Gövde Öne Eğik)", fig: "dip", category: "Göğüs İtiş", sets: 3, target: "8–10 Tekrar", tempo: "Kontrollü", rest: 120, defReps: 10 },
           { name: "Decline Şınav", fig: "declinePushup", category: "Üst Göğüs", sets: 2, target: "RIR 1", tempo: "Sürekli Gerilim", rest: 90, defReps: 12 },
-          { name: "Biceps Curl", fig: "curl", category: "Pazu İzolasyon", sets: 2, target: "10–12 Tekrar", tempo: "2-0-1-0", rest: 90, defReps: 12 },
+          { name: "Boyun Egzersizi (Ön · 10–12 kg)", fig: "neck", category: "Boyun (Ön)", sets: 2, target: "15–20 Tekrar", tempo: "Yavaş & Güvenli", rest: 90, defReps: 15 },
           { name: "Lateral Raise", fig: "lateralRaise", category: "Yan Omuz", sets: 3, target: "12–15 Tekrar", tempo: "Tepe 1s Bekle", rest: 90, defReps: 15 },
-          { name: "Shrug", fig: "shrug", category: "Trapez", sets: 2, target: "12–15 Tekrar", tempo: "Tepe 2s Sıkışma", rest: 90, defReps: 15 },
-          { name: "Boyun Egzersizi (10–12 kg)", fig: "neck", category: "Boyun", sets: 2, target: "15–20 Tekrar", tempo: "Yavaş & Güvenli", rest: 90, defReps: 15 }
+          { name: "Biceps Curl", fig: "curl", category: "Pazu İzolasyon", sets: 2, target: "10–12 Tekrar", tempo: "2-0-1-0", rest: 90, defReps: 12 },
+          { name: "Arka Omuz Açış (Bent-Over Fly)", fig: "rearDeltFly", category: "Arka Omuz", sets: 2, target: "12–15 Tekrar", tempo: "Tepe 1s Bekle", rest: 90, note: "Kalçadan öne eğil (gövde yere neredeyse paralel), dirsekler hafif bükülü. Kolları yana aç; kürek kemiklerini fazla sıkmadan hareketi arka omuzla yap.", defReps: 15 }
         ]
       },
       {
@@ -2212,10 +2213,10 @@
           { name: "Inverted Row (Çift Dips Barında)", fig: "invertedRow", category: "Yatay Çekiş", sets: 3, target: "8–10 Tekrar", tempo: "Sırtı Tam Sıkıştır", rest: 90, note: "İki paralel barın arasına sırtüstü gir, her elle bir barı tut (avuçlar içe bakar). Topuklar yerde, vücut dümdüz; göğsünü barların arasına çek.", defReps: 10 },
           { name: "Dips (Gövde Öne Eğik)", fig: "dip", category: "Göğüs İtiş", sets: 3, target: "8–10 Tekrar", tempo: "Kontrollü", rest: 120, defReps: 10 },
           { name: "Barfiks", fig: "pullup", category: "Dikey Çekiş", sets: 2, target: "RIR 1", tempo: "Tam Açılma", rest: 120, defReps: 8 },
-          { name: "Triceps Overhead Extension", fig: "tricepsOverhead", category: "Triceps", sets: 2, target: "10–12 Tekrar", tempo: "2-0-1-0", rest: 90, defReps: 12 },
+          { name: "Boyun Egzersizi (Arka · 10–12 kg)", fig: "neck", category: "Boyun (Arka)", sets: 2, target: "15–20 Tekrar", tempo: "Yavaş & Güvenli", rest: 90, defReps: 15 },
           { name: "Lateral Raise", fig: "lateralRaise", category: "Yan Omuz", sets: 3, target: "12–15 Tekrar", tempo: "Tepe 1s Bekle", rest: 90, defReps: 15 },
-          { name: "Shrug", fig: "shrug", category: "Trapez", sets: 2, target: "12–15 Tekrar", tempo: "Tepe 2s Sıkışma", rest: 90, defReps: 15 },
-          { name: "Boyun Egzersizi (10–12 kg)", fig: "neck", category: "Boyun", sets: 2, target: "15–20 Tekrar", tempo: "Yavaş & Güvenli", rest: 90, defReps: 15 }
+          { name: "Triceps Overhead Extension", fig: "tricepsOverhead", category: "Triceps", sets: 2, target: "10–12 Tekrar", tempo: "2-0-1-0", rest: 90, defReps: 12 },
+          { name: "Shrug", fig: "shrug", category: "Trapez", sets: 2, target: "12–15 Tekrar (RIR 1)", tempo: "Tepe 2s Sıkışma", rest: 90, defReps: 15 }
         ]
       },
       {
@@ -2264,6 +2265,7 @@
       lateralRaise: { name: 'Lateral Raise', category: 'Yan Omuz', group: 'upper' },
       shrug: { name: 'Shrug', category: 'Trapez', group: 'upper' },
       neck: { name: 'Boyun Egzersizi', category: 'Boyun', group: 'upper' },
+      rearDeltFly: { name: 'Arka Omuz Açış', category: 'Arka Omuz', group: 'upper' },
       splitSquat: { name: 'Split Squat', category: 'Kuadriseps', group: 'lower' },
       squat: { name: 'Normal Squat', category: 'Kuadriseps', group: 'lower' },
       rdl: { name: 'Dumbbell RDL', category: 'Hamstring', group: 'lower' },
@@ -2848,6 +2850,43 @@
       return records[taskKey] !== undefined ? records[taskKey] : null;
     }
 
+    /* ---------- Eski rekor anahtarlarının taşınması ----------
+       Eski sürüm rekorları gün + hareket SIRASI ile tutuyordu (D0_EX3_SET1). Program sırası değişince
+       rekor başka harekete kaymasın diye, o sürümdeki sıraya göre bir kez hareket adlı anahtara
+       (D0_curl_S1) taşınır; eski anahtar silinir (bulutta da). */
+    const LEGACY_LAYOUT = {
+      0: ['pullup', 'dip', 'declinePushup', 'curl', 'lateralRaise', 'shrug', 'neck'],
+      1: ['splitSquat', 'rdl', 'squat', 'calfRaise'],
+      3: ['invertedRow', 'dip', 'pullup', 'tricepsOverhead', 'lateralRaise', 'shrug', 'neck'],
+      4: ['rdl', 'splitSquat', 'squat', 'calfRaise'],
+      5: ['stomachVacuum', 'psoasStretch', 'weightedCrunch', 'reverseCrunch', 'activePlank', 'sidePlank', 'cobraStretch', 'lumbarTwist']
+    };
+    function migrateRecordKeys() {
+      const recs = getSavedRecords();
+      let changed = false;
+      Object.keys(recs).forEach((k) => {
+        const m = /^D(\d+)_EX(\d+)_SET(\d+)$/.exec(k);
+        if (!m) return;
+        const fig = (LEGACY_LAYOUT[m[1]] || [])[Number(m[2])];
+        if (fig) {
+          const nk = `D${m[1]}_${fig}_S${m[3]}`;
+          if (!(nk in recs) && recs[k] !== null && recs[k] !== undefined) recs[nk] = recs[k];
+        }
+        delete recs[k];
+        changed = true;
+      });
+      if (changed) lsSet(OVERLOAD_STORAGE_KEY, recs);
+      return changed;
+    }
+
+    // Günün hareket dizilişi: yarım kalan antrenman, program değiştiyse yanlış harekete eşlenmesin
+    const daySig = (day) => day.exercises.map((e) => `${e.fig}:${e.sets}`).join(',');
+    function sessionFitsDay(saved, day) {
+      if (saved.sig) return saved.sig === daySig(day);
+      const legacy = LEGACY_LAYOUT[day.id];
+      return !!legacy && legacy.join(',') === day.exercises.map((e) => e.fig).join(',');
+    }
+
     /* ================= SESSION (KALICI) ================= */
     // Uygulama arka planda kapatılsa bile antrenman ve dinlenme süresi kaldığı yerden devam eder.
     const SESSION_KEY = 'athlete_quest_session_v1';
@@ -2873,14 +2912,18 @@
 
     function buildTasksForDay(dayObj) {
       const list = [];
+      const seen = {};
       dayObj.exercises.forEach((ex, exIdx) => {
+        // Rekor anahtarı hareketin adından: sıra değişse de rekor aynı harekette kalır (aynı gün iki kez varsa 2, 3…)
+        seen[ex.fig] = (seen[ex.fig] || 0) + 1;
+        const recKey = seen[ex.fig] > 1 ? ex.fig + seen[ex.fig] : ex.fig;
         const isSec = !!ex.hold;
         for (let s = 1; s <= ex.sets; s++) {
           // Set etiketi: "Set 2 / 3" · "Tur 1 / 2" · "Sağ taraf"
           const side = ex.sides ? SIDE_NAMES[s - 1] || `${s}.` : null;
           const word = ex.setWord || 'Set';
           list.push({
-            taskKey: `D${dayObj.id}_EX${exIdx}_SET${s}`,
+            taskKey: `D${dayObj.id}_${recKey}_S${s}`,
             exIndex: exIdx,
             name: ex.name,
             fig: ex.fig,
@@ -3015,7 +3058,7 @@
       KeepAlive.prepare();
       activeDay = day;
       workoutTasks = buildTasksForDay(day);
-      session = { dayId: day.id, index: 0, logs: {}, rest: null };
+      session = { dayId: day.id, index: 0, logs: {}, rest: null, sig: daySig(day) };
       saveSession();
       showView('workout');
       renderTask();
@@ -4454,7 +4497,10 @@
         const added = data.history.filter((x) => !ids.has(x.id));
         if (!confirm(`Yedekte ${data.history.length} antrenman var; ${added.length} tanesi yeni. Mevcut kayıtlarla birleştirilsin mi?`)) return;
         if (!Tracker.replaceHistory(current.concat(added))) throw new Error('Kayıt yapılamadı: tarayıcı depolaması dolu veya kapalı.');
-        if (data.records) lsSet(OVERLOAD_STORAGE_KEY, Object.assign({}, data.records, getSavedRecords()));
+        if (data.records) {
+          lsSet(OVERLOAD_STORAGE_KEY, Object.assign({}, data.records, getSavedRecords()));
+          migrateRecordKeys();
+        }
         renderProfileMini();
         if (currentView === 'profile') renderProfile();
         if (currentView === 'progress') renderProgress();
@@ -4669,7 +4715,7 @@
       if (!saved || !saved.ts || Date.now() - saved.ts > SESSION_MAX_AGE) {
         // 12 saatten uzun yarım kalan antrenman: yapılan setler kaybolmasın, kısmi XP ile kaydedilir
         const day = saved && WORKOUT_PROGRAM.find((d) => d.id === saved.dayId);
-        if (day && saved.logs && Object.keys(saved.logs).length && saved.ts) {
+        if (day && sessionFitsDay(saved, day) && saved.logs && Object.keys(saved.logs).length && saved.ts) {
           const rec = buildSessionRecord(day, buildTasksForDay(day), saved.logs, new Date(saved.ts).toISOString());
           if (Tracker.addSession(rec)) setTimeout(() => showToast(`Yarım kalan antrenman kaydedildi: ${rec.setsDone} set, +${rec.xp} XP`), 400);
         }
@@ -4681,9 +4727,16 @@
         clearSession();
         return false;
       }
+      if (!sessionFitsDay(saved, day)) {
+        // Program güncellendi: setler yeni sıradaki başka hareketlere eşlenmesin
+        clearSession();
+        setTimeout(() => showToast(`${day.name} programı güncellendi; yarım kalan antrenman kapatıldı. Yeniden başlatabilirsin.`), 400);
+        return false;
+      }
       activeDay = day;
       workoutTasks = buildTasksForDay(day);
       session = saved;
+      session.sig = daySig(day);
       session.logs = session.logs || {};
       session.index = Math.min(Math.max(0, session.index | 0), workoutTasks.length - 1);
 
@@ -4772,6 +4825,7 @@
 
     let lastDataSig = '';
     WCloud.onChange(() => {
+      migrateRecordKeys(); // buluttan eski biçimli rekor geldiyse taşı
       renderAccount();
       // Buluttan yeni veri geldiyse ekranları tazele (antrenman sırasında dokunma)
       const list = Tracker.load();
@@ -4785,6 +4839,7 @@
       else if (currentView === 'progress') renderProgress();
     });
 
+    migrateRecordKeys();
     Voice.init();
     renderSettings();
     renderMenu();

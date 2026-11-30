@@ -58,9 +58,10 @@
     // anchor: vücut bir noktanın (ör. topuk) etrafında dümdüz döner; kalça o yay üzerinde kalır
     const H = p.anchor ? add(p.anchor, mul(dir(p.torso), p.anchorLen)) : p.hip;
     const td = dir(p.torso);
-    const S = add(H, mul(td, SEG.torso));
+    // torsoK / neckK: öne eğilmiş gövdenin önden görünümde kısalmış izdüşümü
+    const S = add(H, mul(td, SEG.torso * (p.torsoK || 1)));
     const Sh = add(S, mul(td, p.shrug || 0));
-    const head = add(S, mul(dir(p.neck === undefined ? p.torso : p.neck), SEG.neck));
+    const head = add(S, mul(dir(p.neck === undefined ? p.torso : p.neck), SEG.neck * (p.neckK || 1)));
     const nrm = [-td[1], td[0]];
     const armSpec = p.arms || [p.arm, null];
     const legSpec = p.legs || [p.leg, null];
@@ -193,6 +194,14 @@
       eqFront: '<path class="eq-bar" d="M50 78H186"/>',
       A: { anchor: [41.3, 152], anchorLen: 67, torso: -20.9, neck: -20.9, arm: { t: [110, 78], b: -1 }, leg: { t: [41.3, 152], b: 1 }, foot: -111 },
       B: { torso: -47.1, neck: -44, foot: -137 }
+    },
+
+    // Arka omuz açış (bent-over fly): önden, öne eğilmiş gövde kısalmış görünür, baş omuzların arasında
+    // aşağı bakar; kollar göğüs altından yanlara "T" olacak şekilde açılır (dirsekler hafif bükülü)
+    rearDeltFly: {
+      label: 'Arka Omuz Açış', front: true, headDown: true, hl: ['delts'], db: true, tl: [0.3, 0.2, 0.34, 0.16], dur: 2.8,
+      A: { hip: [100, 91], torso: -90, torsoK: 0.3, neck: 90, neckK: 0.4, leg: [86, 90], legK: [0.95, 0.95], foot: 30, arm: [93, 99] },
+      B: { arm: [-6, 6] }
     },
 
     /* ---------- Karın / core ----------
@@ -367,17 +376,19 @@
   }
 
   // Önden gövde: omuz – koltuk altı – bel – kalça hattı
+  const torsoScale = (g) => Math.hypot(g.S[0] - g.H[0], g.S[1] - g.H[1]) / SEG.torso;
   function frontTorso(g) {
     const u = g.td;
     const n = g.nrm;
-    const at = (k, w) => add(add(g.H, mul(u, k)), mul(n, w));
+    const ks = torsoScale(g);
+    const at = (k, w) => add(add(g.H, mul(u, k * ks)), mul(n, w));
     const sh = (w, k) => add(add(g.Sh, mul(n, w)), mul(u, k));
     const side = (sg) => [at(-6, sg * 4.5), at(0, sg * 12), at(13, sg * 10.2), at(26, sg * 12.2), at(35, sg * 14.2), sh(sg * 16.5, -2.5), sh(sg * 13.5, 1.2)];
     const r = side(1);
     const l = side(-1).reverse();
     return smooth([...r, add(g.S, add(mul(u, 3.5), mul(n, 5))), add(g.S, add(mul(u, 3.5), mul(n, -5))), ...l, at(-8.5, 0)]);
   }
-  const frontAt = (g, k, w) => add(add(g.H, mul(g.td, k)), mul(g.nrm, w));
+  const frontAt = (g, k, w) => add(add(g.H, mul(g.td, k * torsoScale(g))), mul(g.nrm, w));
 
   /* ---------- Figür ---------- */
   function Figure(id, opts) {
@@ -433,8 +444,11 @@
     if (front && hl.has('abs')) this.absLines = el('path', { class: 'fm-lines' }, svg);
     this.neck = el('path', { class: 'fb' + (hl.has('neck') ? ' neck-hl' : ''), fill: hl.has('neck') ? `url(#${ids.mu})` : skin(false) }, svg);
     if (hl.has('traps')) this.traps = muscle(false);
+    // headDown: öne eğilip yere bakan baş (önden tepesi görünür) → saç yüzün üstünde çizilir
+    const mkFace = () => { this.face = el('circle', { class: 'fb face', fill: skin(false), r: 9.2 }, svg); };
+    if (def.headDown) mkFace();
     this.hair = el('circle', { class: 'hair', r: 10 }, svg);
-    this.face = el('circle', { class: 'fb face', fill: skin(false), r: 9.2 }, svg);
+    if (!def.headDown) mkFace();
     if (def.handPlate) {
       this.handPlate = el('circle', { class: 'eq-plate', r: 11 }, svg);
       this.handPlateHole = el('circle', { class: 'eq-plate-hole', r: 3 }, svg);
@@ -545,8 +559,8 @@
       fFace = perp(uN);
       if (dot(fFace, torsoFront) < 0) fFace = mul(fFace, -1);
     }
-    const hairC = add(add(g.head, mul(uN, 1.4)), mul(fFace, -1.7));
-    const faceC = add(add(g.head, mul(uN, -0.5)), mul(fFace, 0.7));
+    const hairC = this.def.headDown ? add(g.head, mul(uN, -0.6)) : add(add(g.head, mul(uN, 1.4)), mul(fFace, -1.7));
+    const faceC = this.def.headDown ? add(g.head, mul(uN, 4.2)) : add(add(g.head, mul(uN, -0.5)), mul(fFace, 0.7));
     this.hair.setAttribute('cx', f1(hairC[0]));
     this.hair.setAttribute('cy', f1(hairC[1]));
     this.face.setAttribute('cx', f1(faceC[0]));
